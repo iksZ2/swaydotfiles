@@ -1,0 +1,22 @@
+window {
+ border-radius: 8px;
+ backgroud-color: #2e2e2e;
+ color: #e0e0e0;
+}
+
+#input {
+ margin: 6px;
+ padding: 6px;
+ border-radius: 6px;
+ background color: #3a3a3a;
+ color: #ffffff;
+}
+
+#entry {
+ padding: 6px;
+}
+
+#entry:selected {
+ background-color: #444444;
+ color: #ffffff;
+}

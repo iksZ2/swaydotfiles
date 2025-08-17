@@ -1,0 +1,45 @@
+output DP-2 bg /home/Iksz/wallpaper.png fill
+output eDP-1 disable
+set $mod Mod4
+floating_modifier $mod
+
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 2
+gaps outer 2
+
+
+set $term alacritty
+
+bindsym $mod+Return exec $term
+bindsym $mod+q kill
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+mode "resize" {
+ bindsym h resize shrink width 10px
+ bindsym l resize grow width 10px
+ bindsym j resize grow height 10px
+ bindsym k resize shrink height 10px
+ bindsym Return mode "default"
+}
+bindsym $mod+r mode "resize"
+bindsym $mod+b floating toggle
+bindsym $mod+space exec wofi --show drun
+bindsym $mod+alt+c reload
+bindsym $mod+y exec grim - | wl-copy
+bindsym $mod+f fullscreen
+bindsym $mod+h layout splith
+bindsym $mod+v layout splitv
+
+client.focused #787575 #1e1e1e #ffffff #787575 #787575
+client.unfocused #383838 #1e1e1e #aaaaaa #383838 #383838
+client.urgent #787575 #1e1e1e #ffffff #787575 #787575
+# Start PipeWire audio/video
+exec_always --no-startup-id systemctl --user start pipewire wireplumber pipewire-pulse
+
+# Start xdg-desktop-portal and WLR portal after DBus is ready
+exec_always --no-startup-id /usr/lib/xdg-desktop-portal &
+exec_always --no-startup-id /usr/lib/xdg-desktop-portal-wlr &
+
